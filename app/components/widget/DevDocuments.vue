@@ -11,13 +11,21 @@
         <span class="inline-flex items-center px-2 py-1 rounded-full text-xs font-medium bg-[#e1b400]/20 text-[#e1b400] border border-[#e1b400]/30">
           {{ doc.type }}
         </span>
-        <svg class="w-4 h-4 text-slate-400 group-hover:text-[#e1b400] transition-colors duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
-        </svg>
+        <NuxtLink
+          :to="pdfPath(doc.id)"
+          :aria-label="`Stáhnout ${doc.title}`"
+          download
+          external
+          no-prefetch
+          class="block">
+          <svg class="w-4 h-4 text-slate-400 group-hover:text-[#e1b400] transition-colors duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+          </svg>
+        </NuxtLink>
       </div>
       <div class="mt-3">
         <NuxtLink
-          :to="`/pdf/${doc.id}.pdf`"
+          :to="pdfPath(doc.id)"
           external
           no-prefetch
           class="text-white hover:text-teal-400 transition-colors duration-200 font-medium text-sm leading-relaxed block">
@@ -29,6 +37,8 @@
 </template>
 
 <script setup lang="ts">
+const pdfPath = (id: string) => `/pdf/${id}.pdf`
+
 const documents = [
   {
     id: 'CV',
