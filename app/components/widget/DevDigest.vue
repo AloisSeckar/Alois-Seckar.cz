@@ -7,7 +7,7 @@
       v-for="digest in digests"
       :key="digest.to"
       :to="digest.to"
-      class="group bg-slate-800/50 hover:bg-slate-700/70 rounded-lg border border-slate-700 hover:border-[#e1b400]/50 transition-all duration-300 p-4 block">
+      class="group bg-slate-800/50 hover:bg-slate-700/70 rounded-lg border border-slate-700 hover:border-[#e1b400]/50 transition-all duration-300 p-4 block no-underline!">
       <div class="flex items-center justify-between">
         <span class="inline-flex items-center px-2 py-1 rounded-full text-xs font-medium bg-[#e1b400]/20 text-[#e1b400] border border-[#e1b400]/30">
           {{ digest.type }}
@@ -17,7 +17,7 @@
         </svg>
       </div>
       <div class="mt-3">
-        <span class="text-white group-hover:text-teal-400 transition-colors duration-200 font-medium text-sm leading-relaxed block">
+        <span class="text-white group-hover:text-teal-400 group-hover:underline transition-colors duration-200 font-medium text-sm leading-relaxed block">
           {{ digest.title }}
         </span>
         <span class="text-slate-400 text-xs text-left leading-relaxed block mt-1">
