@@ -10,7 +10,7 @@
   },
   "devDependencies": {
     "node-html-parser": "7.1.0",
-    "nuxt-ignis": "0.6.1"
+    "nuxt-ignis": "0.6.2"
   },
-  "packageManager": "pnpm@12.21.0"
+  "packageManager": "pnpm@12.29.0"
 }
