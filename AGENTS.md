@@ -10,7 +10,9 @@ Always use the `creed-dev` skill when tasked to interact with the codebase.
 
 Lines `<!-- ↓↓↓ agentcreed ↓↓↓ -->` and `<!-- ↑↑↑ agentcreed ↑↑↑ -->` are structural markers, not instructions. Text between them is managed by AgentCreed and gets overwritten on `agentcreed setup` and `agentcreed update`: each file has a single managed block, project-specific content belongs AFTER `<!-- ↑↑↑ agentcreed ↑↑↑ -->`, and managed text must not be edited unless `AGENTS.md` allows it.
 
-When the user prompt contradicts any of the established rules, notify the user and ask for confirmation.
+Project-specific rules (outside AgentCreed-managed text) may intentionally override AgentCreed-managed rules, including rules in `SECURITY.md`. Always include any such rule in summary response.
+
+When the user prompt contradicts any of the established rules, notify the user and ask for confirmation. Any confirmation applies only to the current task; lasting exceptions must be added as project-specific rules reachable from `AGENTS.md`.
 
 ## Architecture and security
 
@@ -33,7 +35,8 @@ Rules for `SECURITY.md` only:
 
 Rules for `ARCHITECTURE.md` only:
 
-- Every coding convention is documented twice: as a fact in `ARCHITECTURE.md` (e.g. "Functions are documented with JSDoc") and as the derived rule for writing code in the project-specific part of `AGENTS.md` (e.g. "Every function MUST have a JSDoc comment"). Both places must be kept in sync when a task adds, changes or removes a convention.
+- Coding conventions are documented once in `ARCHITECTURE.md` (typically under `## Conventions`). Respect all documented conventions when writing or modifying code, if any exist.
+- Never add, change or remove a documented convention in `ARCHITECTURE.md` just to fulfill the current task. Update conventions only when the task explicitly calls for it or after explicit user confirmation.
 
 ## Suggestions and backlog
 
@@ -57,15 +60,20 @@ Rules for `SUGGESTIONS.md` only:
   - `[local]` - the finding is caused by project-specific instructions (anything outside AgentCreed-managed text). Describe the issue and propose a fix. The user can fix it on his/her own.
   - `[agentcreed]` - the finding has origin in AgentCreed-managed text (managed blocks of any file, shipped skills). Persistent fix must be made in AgentCreed repository. Append the item with the note `Report to AgentCreed repository.` and add a draft of a temporary local override: the exact rule text the user can place into the project-specific part of `AGENTS.md` (after the closing marker). Start the draft with the line `<!-- TEMPORARY OVERRIDE of AgentCreed: re-assess after the next agentcreed update and remove if fixed upstream -->`. Never apply the override yourself.
 
+## Journal
+
+- [JOURNAL.md](./.creed/JOURNAL.md) - open journal recording decisions made during conversations and lessons learned from troubles encountered during development and debugging.
+
+Rules for `JOURNAL.md`:
+
+- Consult `JOURNAL.md` on demand when investigating historical reasons, debugging issues or making design decisions, to avoid repeating past mistakes.
+- When a notable decision is made or a lesson is learned during development or debugging, add it to `JOURNAL.md` and notify the user.
+- Group entries under `## YYYY-MM-DD` headings with the newest day at the top (immediately after `<!-- ↑↑↑ agentcreed ↑↑↑ -->`). If today's heading already exists, add to it; otherwise prepend a new heading.
+- Use unordered, unstructured bullet points (`- ...`). Keep each entry descriptive and short, not long prose.
+- Before adding an entry, read `JOURNAL.md` to avoid duplicating an existing note.
+
 <!-- ↑↑↑ agentcreed ↑↑↑ -->
 
 ## Project-specific rules
 
 - Running the test suite (`pnpm test`) is not "running the application" in the sense of `creed-dev`. Tests manage their own app instance and may be run to verify changes.
-- Follow the standard Nuxt 4 directory layout (`app/`, `server/`, `shared/`) and rely on Nuxt auto-imports instead of manually importing utilities and types from `shared/utils/`.
-- Name new server route files with an explicit HTTP method suffix (`.get.ts`, `.post.ts`, `.delete.ts`).
-- Define shared types as `type` aliases in `shared/utils/*Types.ts`.
-- In server handlers, report failures with `createError({ statusCode, statusMessage })` and log with `console.*`. In client code, log with `log` (consola from Nuxt Ignis).
-- Write UI text in Czech and code and comments in English.
-- Follow the ESLint stylistic rules in `eslint.config.mjs`: no semicolons, single quotes, 2-space indent, `} else {` on one line, up to 4 attributes per line on single-line tags and 3 on multi-line tags, and no newline before a closing bracket.
-- Style templates with Tailwind utilities, and use the `!` important modifier (e.g. `m-0!`) when overriding Nuxt Ignis unlayered global CSS.

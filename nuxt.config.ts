@@ -43,7 +43,6 @@ export default defineNuxtConfig({
     },
     plugins: [
       // mitigate https://github.com/AloisSeckar/nuxt-ignis/issues/142
-      // TODO remove when upstream fix available in nuxt-ignis
       {
         name: 'stub-vueform-types-dts',
         enforce: 'pre',

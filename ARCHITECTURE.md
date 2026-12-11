@@ -12,21 +12,21 @@ Personal website and portfolio of Alois Sečkár, published at <https://alois-se
 
 ## Tech Stack
 
-| Category        | Technology |
-| --------------- | ---------- |
-| Language        | TypeScript (plus one plain JS custom element in `app/components/widget/devto.js`) |
+| Category        | Technology                                                                                                    |
+| --------------- | ------------------------------------------------------------------------------------------------------------- |
+| Language        | TypeScript (plus one plain JS custom element in `app/components/widget/devto.js`)                             |
 | Framework       | Nuxt 4 (Vue 3, Nitro server), extended from the [Nuxt Ignis](https://github.com/AloisSeckar/nuxt-ignis) layer |
-| UI              | Nuxt UI 4, Tailwind CSS 4, global CSS in `app/assets/as.css` |
-| Forms           | Vueform (`vueform.config.ts`) |
-| Database        | Neon serverless PostgreSQL via `nuxt-neon` |
-| Authentication  | GitHub OAuth via `nuxt-auth-utils` (cookie session) |
-| Security        | `nuxt-security` (security headers, CSP) |
-| Other           | `@nuxt/image`, VueUse, `node-html-parser` (server-side parsing of article lists) |
-| Testing         | Vitest + `@nuxt/test-utils` (e2e), Playwright (`playwright-core`) for hydrated pages |
-| Linting         | ESLint via `@nuxt/eslint` with stylistic rules |
-| Package manager | pnpm (version set in `packageManager` in `package.json`) |
-| Hosting         | Netlify, Node 24 (`netlify.toml`), deployment described in [README.md](./README.md) |
-| Dependency bot  | Dependabot, monthly grouped npm updates (`.github/dependabot.yml`) |
+| UI              | Nuxt UI 4, Tailwind CSS 4, global CSS in `app/assets/as.css`                                                  |
+| Forms           | Vueform (`vueform.config.ts`)                                                                                 |
+| Database        | Neon serverless PostgreSQL via `nuxt-neon`                                                                    |
+| Authentication  | GitHub OAuth via `nuxt-auth-utils` (cookie session)                                                           |
+| Security        | `nuxt-security` (security headers, CSP)                                                                       |
+| Other           | `@nuxt/image`, VueUse, `node-html-parser` (server-side parsing of article lists)                              |
+| Testing         | Vitest + `@nuxt/test-utils` (e2e), Playwright (`playwright-core`) for hydrated pages                          |
+| Linting         | ESLint via `@nuxt/eslint` with stylistic rules                                                                |
+| Package manager | pnpm (version set in `packageManager` in `package.json`)                                                      |
+| Hosting         | Netlify, Node 24 (`netlify.toml`), deployment described in [README.md](./README.md)                           |
+| Dependency bot  | Dependabot, monthly grouped npm updates (`.github/dependabot.yml`)                                            |
 
 `package.json` only declares `nuxt-ignis` and `node-html-parser`. All other modules come from Nuxt Ignis. The `ignis.preset` section in `nuxt.config.ts` turns on the `nuxt-ui`, `neon` and `vueform` presets. There are no GitHub Actions workflows.
 
@@ -59,7 +59,7 @@ Browser
 - `GET /get-articles?source=&count=&offset=` returns a page of items. `count` is clamped to 1-50.
 - `GET /article-image?source=&link=` redirects to the article `og:image` or to `/article-placeholder.svg`. It only fetches links that are in the given source list and only returns `https:` images.
 - `GET /nuxt-news`, `/java-news`, `/coda-digest` are legacy endpoints that return the last 5 items as `Last5Articles`. <https://master-coda.cz/> links to them.
-- `ArticleDigest.vue` fetches on the client only, loads 10 items per page with infinite scroll and keeps loaded items in `useState` for 10 minutes.
+- `article/Digest.vue` (`ArticleDigest`) fetches on the client only, loads 10 items per page with infinite scroll and keeps loaded items in `useState` for 10 minutes.
 - Netlify CDN caching is set by `routeRules` headers in `nuxt.config.ts` and by headers in `article-image.get.ts`.
 
 ### Running statistics
@@ -94,7 +94,7 @@ Runtime settings come from environment variables (`.env` locally):
 - `server/utils/` - article fetching, parsing and caching, and the login check.
 - `shared/utils/` - types and helpers auto-imported in both app and server code.
 - `public/` - static files: images, `pdf/` (CV and certificates linked from the homepage), `css/devto.style` (styles for the dev.to widget), and `pragvue-2025-*.pdf` (talk slides shared via direct links from outside the site).
-- `test/` - e2e tests.
+- `test/` - Vitest tests, mostly e2e.
 - `.agents/`, `.creed/` - AgentCreed skills, backlog and suggestions files.
 
 Nuxt Ignis writes `public/_ignis-config.json` and `public/_nuxt-config.json` each time Nuxt starts (`ready` hook, in both dev and build). Both files are git-ignored.
@@ -118,12 +118,12 @@ Nuxt Ignis writes `public/_ignis-config.json` and `public/_nuxt-config.json` eac
 
 ## Quick Commands
 
-| Action  | Command |
-| ------- | ------- |
+| Action  | Command        |
+| ------- | -------------- |
 | Install | `pnpm install` |
-| Dev     | `pnpm dev` |
-| Lint    | `pnpm eslint` |
-| Test    | `pnpm test` |
-| Build   | `pnpm build` |
+| Dev     | `pnpm dev`     |
+| Lint    | `pnpm eslint`  |
+| Test    | `pnpm test`    |
+| Build   | `pnpm build`   |
 
-Tests are e2e. Each test file sets up its own app instance through `@nuxt/test-utils`, so running `pnpm test` does not require a running app. Tests need network access to GitHub. The `/run` page test also needs a working Neon connection. `pnpm test:watch` runs Vitest in watch mode. Netlify deploys the output of `pnpm build`. `pnpm generate` exists, but the deploy does not use it.
+Most tests are e2e. Each e2e test file sets up its own app instance through `@nuxt/test-utils`, so running `pnpm test` does not require a running app. `test/runUtils.test.ts` is a plain unit test. Tests need network access to GitHub. The `/run` page test also needs a working Neon connection. Netlify deploys the output of `pnpm build`. `pnpm generate` exists, but the deploy does not use it.
