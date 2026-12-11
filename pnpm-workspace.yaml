@@ -23,3 +23,13 @@ packageExtensions:
   'nuxt-security':
     dependencies:
       'h3': ^1.15.11
+
+overrides:
+  # security 2026-12-11
+  css-what@>=2.0.0 <8.1.0: ^8.1.0
+  glob@<=14.0.5: ^14.0.6
+  minimatch@>=7.0.0 <11.0.1: ^11.0.1
+  minimatch@>=7.4.0 <=11.0.7: ^11.0.8
+  tar@<8.0.2: ^8.0.2
+  ws@>=8.0.0 <8.23.0: ^8.23.0
+  zod@<4.6.6: ^4.6.6
