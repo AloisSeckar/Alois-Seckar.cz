@@ -13,4 +13,3 @@ This file holds pending tasks only, as a numbered list. Resolved items are delet
 3. Security: `getTrackInfo()` in `app/components/run/Table.vue` builds HTML from DB values (`tmaplink`, `tname`, `rdscr`, `tdscr`) without escaping and renders it with `v-html`. `SECURITY.md` requires context-aware escaping for UI output. Render it with a template or `h()` instead.
 4. Security: `app/components/widget/devto.js` puts dev.to API data into `innerHTML` without escaping or sanitizing (`article.url`, `article.cover_image`, `article.user.profile_image_90`, `article.body_html`). `SECURITY.md` treats third-party API data as untrusted.
 5. Missing tests: the admin endpoints `runs-add` and `run-delete` have no tests for the `403` response when the user is not logged in.
-6. Workaround: the `stub-vueform-types-dts` plugin in `nuxt.config.ts` mitigates https://github.com/AloisSeckar/nuxt-ignis/issues/142. Remove it once the upstream fix is available in nuxt-ignis.
